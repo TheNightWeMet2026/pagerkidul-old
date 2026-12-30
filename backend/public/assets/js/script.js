@@ -260,12 +260,12 @@ if (mapElement && typeof L !== "undefined") {
     document.querySelectorAll("[data-filter-root]").forEach(root => {
         const buttons = Array.from(root.querySelectorAll("[data-filter-btn]"));
         const searchInput = root.querySelector("[data-filter-search]");
-        const items = Array.from(root.querySelectorAll("[data-filter-item]"));
         const emptyState = root.querySelector("[data-filter-empty]");
         const countBadge = root.querySelector("[data-filter-count]");
         let activeCat = "all";
 
         function apply() {
+            const items = Array.from(root.querySelectorAll("[data-filter-item]"));
             const q = (searchInput?.value || "").trim().toLowerCase();
             let visible = 0;
             items.forEach(item => {
@@ -364,17 +364,27 @@ if (mapElement && typeof L !== "undefined") {
             date: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" })
         };
 
-        // Hook siap sambung ke Supabase / Laravel API di Fase 2
-        if (typeof window.submitComplaintToBackend === "function") {
-            try { await window.submitComplaintToBackend(entry); } catch (_) {}
-        }
+        let syncedToServer = false;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
 
+        if (typeof window.submitComplaintToBackend === "function") {
+            try {
+                await window.submitComplaintToBackend(entry);
+                syncedToServer = true;
+            } catch (_) {
+                syncedToServer = false;
+            }
+        }
+        if (submitBtn) submitBtn.disabled = false;
+
+        entry.synced = syncedToServer;
         const tickets = loadTickets();
         tickets.unshift(entry);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets.slice(0, 20)));
 
         alertBox.className = "alert alert-success mt-3";
-        alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Terima kasih <strong>${escapeHtml(name)}</strong>! Laporan Anda tercatat dengan nomor tiket <strong>${code}</strong>. Silakan simpan nomor ini untuk tindak lanjut di Kantor Desa.`;
+        alertBox.innerHTML = `<i class="bi bi-check-circle-fill me-2"></i>Terima kasih <strong>${escapeHtml(name)}</strong>! Laporan Anda ${syncedToServer ? "<strong>berhasil terkirim ke database Pemerintah Desa</strong>" : "tercatat secara lokal"} dengan nomor tiket <strong>${code}</strong>. Silakan simpan nomor ini untuk tindak lanjut.`;
         form.reset();
         renderTickets();
     });
