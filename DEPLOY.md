@@ -1,49 +1,20 @@
-# Deploy ke Cloudflare Pages
+# Deploy Website Desa Pagerkidul
 
-Website statis Desa Pagerkidul di-deploy dari repo ini via Cloudflare Pages.
-Folder `backend/` (Laravel) TIDAK ikut ter-deploy — Cloudflare Pages hanya
-melayani file statis. Backend membutuhkan hosting PHP terpisah.
+## 1. Frontend Statis — Cloudflare Pages
 
-## Pengaturan Cloudflare Pages
+Website statis Desa Pagerkidul di-deploy otomatis dari branch `main` via Cloudflare Pages.
+Folder `backend/` (Laravel) tidak ikut ter-deploy di Cloudflare Pages karena layanan ini khusus file statis.
 
-Di dashboard Cloudflare → Workers & Pages → Create → Pages → Connect to Git →
-pilih repo `pagerkidul-old`, lalu isi:
+| Pengaturan | Nilai |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `bash deploy.sh` |
+| Build output directory | `dist` |
+| Root directory | *(kosongkan)* |
 
-| Pengaturan            | Nilai            |
-| --------------------- | ---------------- |
-| Production branch     | `main`           |
-| Framework preset      | None             |
-| Build command         | `bash deploy.sh` |
-| Build output directory| `dist`           |
-| Root directory        | *(kosongkan)*    |
+`deploy.sh` menyalin seluruh halaman publik (`index.html`, `profil.html`, `perangkat.html`, `potensi.html`, `statistik.html`, `wilayah.html`, `umkm.html`, `layanan.html`, `berita.html`, `sejarah.html`, `404.html`) beserta `assets/` (tanpa file demo admin) ke `dist/`.
 
-`deploy.sh` menyalin hanya halaman publik + folder `assets/` ke `dist/`.
-`admin.html` (demo frontend-only berisi data dummy) dan `backend/` sengaja
-tidak disalin, jadi tidak bisa diakses publik. Tombol "Login Admin" dan
-script demo login (`admin-login-ui.js`, kredensial demo hardcoded) juga
-sudah dihapus dari halaman publik — hosting statis tidak punya backend
-admin. Nanti bila backend Laravel sudah di-hosting, tombol login bisa
-ditambahkan lagi mengarah ke panel Filament yang asli.
+## 2. Backend Dinamis — Laravel 12 + Filament 5 + Supabase (PostgreSQL)
 
-Setiap push ke `main` setelah ini akan otomatis ter-deploy ulang.
-
-## Checklist foto (tugas pemilik repo)
-
-Dua file foto berikut belum ada di repo dan harus ditambahkan manual ke
-folder `assets/images/` dengan nama persis seperti ini (peka huruf besar/kecil):
-
-1. `desa.JPG` — foto hero (28 referensi di halaman). Pakai versi kompres
-   (~111 KB, lebar 1920px), bukan file asli 4,5 MB.
-2. `foto.jpg` — foto Kepala Desa di `perangkat.html` (5 referensi).
-
-Tanpa dua file ini, bagian foto tersebut akan tampil kosong (404) di website
-yang sudah ter-deploy. File lain (`logo-pacitan.jpg` dan
-`staff-placeholder.svg` untuk foto perangkat desa yang belum ada foto aslinya)
-sudah tersedia di repo.
-
-## Catatan
-
-- Link media sosial di footer masih `#` (placeholder) — isi dengan URL asli
-  bila sudah ada akun resmi desa.
-- Nama perangkat desa di `perangkat.html` masih placeholder sampai data
-  resmi tersedia.
+Untuk fitur dinamis penuh (panel admin `/admin`, manajemen Berita/UMKM/Dusun/Statistik/APBDes, dan penyimpanan Pengaduan warga), jalankan folder `backend/` pada hosting PHP 8.2+ (VPS Ubuntu, cPanel PHP 8.2+, atau PaaS) dengan database PostgreSQL/Supabase. Lihat [backend/README.md](backend/README.md) untuk panduan instalasi backend.

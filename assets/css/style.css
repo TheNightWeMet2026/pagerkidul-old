@@ -3024,3 +3024,432 @@ section[id],
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================================
+   INTERACTIVE VILLAGE PORTAL COMPONENTS
+   (Quick Actions, Sambutan Kades, Filter Bar, Form
+    Pengaduan, Checklist Surat, APBDes, Back-to-Top)
+===================================================== */
+
+/* Quick Actions strip on Home */
+.quick-actions-section {
+    padding: 0;
+    margin-top: -42px;
+    position: relative;
+    z-index: 5;
+    overflow: visible;
+}
+
+.quick-actions-section::before,
+.quick-actions-section::after {
+    content: none !important;
+}
+
+.quick-action-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid rgba(66, 132, 117, .14);
+    box-shadow: 0 14px 34px rgba(26, 49, 44, .10);
+    color: var(--text);
+    height: 100%;
+    transition: transform .28s, box-shadow .28s, border-color .28s;
+}
+
+.quick-action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(26, 49, 44, .15);
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.quick-action-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.quick-action-card h6 {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.quick-action-card small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* Sambutan Kepala Desa */
+.sambutan-card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 36px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.sambutan-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary), var(--accent-light));
+}
+
+.sambutan-photo {
+    width: 156px;
+    height: 156px;
+    border-radius: 24px;
+    object-fit: cover;
+    object-position: 50% 18%;
+    border: 5px solid #E0F3ED;
+    box-shadow: 0 14px 30px rgba(26, 49, 44, .12);
+    margin: 0 auto;
+}
+
+.sambutan-quote {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Filter & Search Bar (Perangkat, UMKM, Berita) */
+.filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 26px rgba(26, 49, 44, .06);
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FAF6F0;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: .22s;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(66, 132, 117, .28);
+}
+
+.filter-search {
+    position: relative;
+    min-width: 240px;
+    flex: 0 1 280px;
+}
+
+.filter-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.filter-search input {
+    width: 100%;
+    padding: 9px 14px 9px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FAF6F0;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: .22s;
+}
+
+.filter-search input:focus {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(66, 132, 117, .15);
+}
+
+/* Interactive Checklist on Layanan */
+.service-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-checklist li {
+    margin-bottom: 8px;
+}
+
+.service-checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14.5px;
+    color: var(--text);
+    user-select: none;
+}
+
+.service-checklist input[type="checkbox"] {
+    margin-top: 4px;
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.service-checklist input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #64748B;
+}
+
+.service-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.service-step-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 8px 22px rgba(26, 49, 44, .05);
+}
+
+.service-step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Pengaduan Form & Ticket */
+.complaint-form .form-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.complaint-form .form-control,
+.complaint-form .form-select {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    font-size: 14.5px;
+    background: #FAF6F0;
+}
+
+.complaint-form .form-control:focus,
+.complaint-form .form-select:focus {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(66, 132, 117, .15);
+}
+
+.ticket-item {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #FAF6F0;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+}
+
+.ticket-code {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #E0F3ED;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* APBDes Progress Card */
+.apbdes-item {
+    margin-bottom: 18px;
+}
+
+.apbdes-item:last-child {
+    margin-bottom: 0;
+}
+
+.apbdes-bar-track {
+    height: 12px;
+    border-radius: 999px;
+    background: #E8F3EE;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.apbdes-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* Berita Cards */
+.news-card {
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid #E5E7EB;
+    box-shadow: var(--shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px rgba(26, 49, 44, .12);
+}
+
+.news-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.news-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.news-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* Floating Back-to-Top */
+.back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 26px rgba(26, 49, 44, .22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .25s, transform .25s, visibility .25s, background-color .25s;
+    cursor: pointer;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 991.98px) {
+    .quick-actions-section {
+        margin-top: 24px;
+    }
+
+    .service-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .sambutan-card {
+        padding: 26px 22px;
+    }
+}
+
+@media (max-width: 576px) {
+    .filter-toolbar {
+        padding: 14px;
+    }
+
+    .filter-search {
+        min-width: 100%;
+        flex: 1 1 100%;
+    }
+}

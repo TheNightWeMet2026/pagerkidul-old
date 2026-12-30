@@ -24,13 +24,8 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Leaflet  -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-    <link rel="icon" href="assets/images/logo-pacitan.jpg">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
-
-
-    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<link rel="icon" href="assets/images/logo-pacitan.jpg">
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 </head>
 <body>
 
@@ -133,54 +128,80 @@
             </div>
 
             <!-- ADMINISTRASI -->
-            <h3 class="mb-4" id="administrasi">Administrasi</h3>
+            <h3 class="mb-3" id="administrasi">Administrasi &amp; Persyaratan Surat</h3>
+
+            <!-- Alur 3 Langkah -->
+            <div class="service-steps">
+                <div class="service-step-item">
+                    <div class="service-step-num">1</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Siapkan Berkas</h6>
+                        <small class="text-secondary">Centang daftar persyaratan pada layanan surat yang dibutuhkan di bawah ini.</small>
+                    </div>
+                </div>
+                <div class="service-step-item">
+                    <div class="service-step-num">2</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Pengantar RT/RW &amp; Kantor Desa</h6>
+                        <small class="text-secondary">Bawa berkas ke Kantor Desa Pagerkidul pada Senin–Jumat (08.00–15.00 WIB).</small>
+                    </div>
+                </div>
+                <div class="service-step-item">
+                    <div class="service-step-num">3</div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Verifikasi &amp; Penerbitan</h6>
+                        <small class="text-secondary">Petugas pelayanan memverifikasi data dan menerbitkan surat resmi desa.</small>
+                    </div>
+                </div>
+            </div>
 
             <div class="row g-4">
 
                 <div class="col-lg-6" data-aos="fade-up">
                     <div class="chart-card h-100">
                         <h4><i class="bi bi-house-fill"></i> Surat Keterangan Domisili</h4>
-                        <p class="mb-2">Persyaratan:</p>
-                        <ul>
-                            <li>Kartu Tanda Penduduk (KTP)</li>
-                            <li>Kartu Keluarga (KK)</li>
-                            <li>Surat pengantar RT/RW setempat</li>
+                        <p class="mb-2 small text-secondary">Checklist persiapan berkas Anda:</p>
+                        <ul class="service-checklist">
+                            <li><label><input type="checkbox"><span>Kartu Tanda Penduduk (KTP) asli &amp; fotokopi</span></label></li>
+                            <li><label><input type="checkbox"><span>Kartu Keluarga (KK)</span></label></li>
+                            <li><label><input type="checkbox"><span>Surat pengantar RT/RW setempat</span></label></li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80">
                     <div class="chart-card h-100">
-                        <h4><i class="bi bi-shop"></i> Surat Keterangan Usaha</h4>
-                        <p class="mb-2">Persyaratan:</p>
-                        <ul>
-                            <li>Kartu Tanda Penduduk (KTP)</li>
-                            <li>Kartu Keluarga (KK)</li>
-                            <li>Surat pengantar RT/RW setempat</li>
+                        <h4><i class="bi bi-shop"></i> Surat Keterangan Usaha (SKU)</h4>
+                        <p class="mb-2 small text-secondary">Checklist persiapan berkas Anda:</p>
+                        <ul class="service-checklist">
+                            <li><label><input type="checkbox"><span>Kartu Tanda Penduduk (KTP)</span></label></li>
+                            <li><label><input type="checkbox"><span>Kartu Keluarga (KK)</span></label></li>
+                            <li><label><input type="checkbox"><span>Surat pengantar RT/RW setempat</span></label></li>
+                            <li><label><input type="checkbox"><span>Keterangan jenis &amp; lokasi usaha</span></label></li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-lg-6" data-aos="fade-up">
                     <div class="chart-card h-100">
-                        <h4><i class="bi bi-file-earmark-text-fill"></i> Surat Keterangan Tidak Mampu</h4>
-                        <p class="mb-2">Persyaratan:</p>
-                        <ul>
-                            <li>Kartu Tanda Penduduk (KTP)</li>
-                            <li>Kartu Keluarga (KK)</li>
-                            <li>Surat pengantar RT/RW setempat</li>
+                        <h4><i class="bi bi-file-earmark-text-fill"></i> Surat Keterangan Tidak Mampu (SKTM)</h4>
+                        <p class="mb-2 small text-secondary">Checklist persiapan berkas Anda:</p>
+                        <ul class="service-checklist">
+                            <li><label><input type="checkbox"><span>Kartu Tanda Penduduk (KTP)</span></label></li>
+                            <li><label><input type="checkbox"><span>Kartu Keluarga (KK)</span></label></li>
+                            <li><label><input type="checkbox"><span>Surat pengantar RT/RW setempat</span></label></li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80">
                     <div class="chart-card h-100">
                         <h4><i class="bi bi-person-vcard-fill"></i> Pengantar KTP &amp; Kartu Keluarga</h4>
-                        <p class="mb-2">Persyaratan:</p>
-                        <ul>
-                            <li>Kartu Keluarga (KK) lama, bagi perubahan data</li>
-                            <li>Surat pengantar RT/RW setempat</li>
-                            <li>Dokumen pendukung sesuai keperluan (akta, buku nikah, dan sebagainya)</li>
+                        <p class="mb-2 small text-secondary">Checklist persiapan berkas Anda:</p>
+                        <ul class="service-checklist">
+                            <li><label><input type="checkbox"><span>Kartu Keluarga (KK) lama, bagi perubahan data</span></label></li>
+                            <li><label><input type="checkbox"><span>Surat pengantar RT/RW setempat</span></label></li>
+                            <li><label><input type="checkbox"><span>Dokumen pendukung (akta lahir, buku nikah, surat pindah, dll.)</span></label></li>
                         </ul>
                     </div>
                 </div>
@@ -188,13 +209,12 @@
             </div>
 
             <p class="text-secondary mt-3">
-                Persyaratan dapat berbeda sesuai ketentuan yang berlaku.
-                Silakan konfirmasi terlebih dahulu ke Kantor Desa Pagerkidul
-                pada jam pelayanan.
+                Persyaratan dapat menyesuaikan ketentuan terbaru.
+                Silakan konfirmasi ke Kantor Desa Pagerkidul pada jam pelayanan.
             </p>
 
             <!-- INFORMASI -->
-            <h3 class="mb-4 mt-5" id="informasi">Informasi</h3>
+            <h3 class="mb-4 mt-5" id="informasi">Informasi Pelayanan</h3>
 
             <div class="info-card" data-aos="fade-up">
 
@@ -220,48 +240,100 @@
                 <div class="info-item mb-0">
                     <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
                     <div class="info-content">
-                        <h6>Surel</h6>
-                        <p>pagerkidul.sudimoro@gmail.com</p>
+                        <h6>Surel Resmi</h6>
+                        <p><a href="mailto:pagerkidul.sudimoro@gmail.com">pagerkidul.sudimoro@gmail.com</a></p>
                     </div>
                 </div>
 
             </div>
 
-            <!-- PENGADUAN -->
-            <h3 class="mb-4 mt-5" id="pengaduan">Pengaduan</h3>
+            <!-- PENGADUAN INTERAKTIF -->
+            <h3 class="mb-4 mt-5" id="pengaduan">Layanan Pengaduan &amp; Aspirasi Warga</h3>
 
-            <div class="info-card" data-aos="fade-up">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <div class="info-card">
+                        <h5 class="fw-bold mb-1">Kirim Laporan / Aspirasi Online</h5>
+                        <p class="text-secondary small mb-4">
+                            Sampaikan keluhan infrastruktur, masukan pelayanan, atau aspirasi pembangunan desa. Sistem akan menerbitkan nomor tiket otomatis.
+                        </p>
 
-                <p>
-                    Masyarakat dapat menyampaikan pengaduan, saran, dan masukan
-                    terkait pelayanan serta penyelenggaraan pemerintahan desa
-                    melalui saluran berikut:
-                </p>
-
-                <div class="info-item">
-                    <div class="info-icon"><i class="bi bi-building"></i></div>
-                    <div class="info-content">
-                        <h6>Datang Langsung</h6>
-                        <p>Kantor Desa Pagerkidul pada jam pelayanan</p>
+                        <form id="complaintForm" class="complaint-form" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="complaintName" class="form-label">Nama Lengkap *</label>
+                                    <input type="text" id="complaintName" class="form-control" placeholder="Nama Anda" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="complaintDusun" class="form-label">Asal Dusun *</label>
+                                    <select id="complaintDusun" class="form-select" required>
+                                        <option value="Dusun Krajan">Dusun Krajan</option>
+                                        <option value="Dusun Pagergunung">Dusun Pagergunung</option>
+                                        <option value="Dusun Worawari">Dusun Worawari</option>
+                                        <option value="Dusun Nglumpang">Dusun Nglumpang</option>
+                                        <option value="Dusun Gemaharjo">Dusun Gemaharjo</option>
+                                        <option value="Umum / Luar Desa">Umum / Luar Desa</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="complaintCategory" class="form-label">Kategori *</label>
+                                    <select id="complaintCategory" class="form-select" required>
+                                        <option value="Infrastruktur & Jalan">Infrastruktur &amp; Jalan</option>
+                                        <option value="Pelayanan Administrasi">Pelayanan Administrasi</option>
+                                        <option value="Sosial & Bantuan">Sosial &amp; Bantuan</option>
+                                        <option value="Lingkungan & Kebersihan">Lingkungan &amp; Kebersihan</option>
+                                        <option value="Saran & Aspirasi Lainnya">Saran &amp; Aspirasi Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="complaintPhone" class="form-label">No. WhatsApp / HP (Opsional)</label>
+                                    <input type="tel" id="complaintPhone" class="form-control" placeholder="08xxxxxxxxxx">
+                                </div>
+                                <div class="col-12">
+                                    <label for="complaintSubject" class="form-label">Judul Laporan *</label>
+                                    <input type="text" id="complaintSubject" class="form-control" placeholder="Contoh: Lampu PJU mati di perempatan dusun" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="complaintMessage" class="form-label">Uraian Pengaduan / Aspirasi *</label>
+                                    <textarea id="complaintMessage" rows="4" class="form-control" placeholder="Jelaskan lokasi dan detail permasalahan atau usulan Anda..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-success px-4 py-2">
+                                        <i class="bi bi-send-fill me-2"></i>Kirim Pengaduan
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="complaintAlert" class="d-none" role="status" aria-live="polite"></div>
+                        </form>
                     </div>
                 </div>
 
-                <div class="info-item">
-                    <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
-                    <div class="info-content">
-                        <h6>Surel</h6>
-                        <p>pagerkidul.sudimoro@gmail.com</p>
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="80">
+                    <div class="info-card d-flex flex-column">
+                        <h5 class="fw-bold mb-3">Saluran Pengaduan Langsung</h5>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi bi-building"></i></div>
+                            <div class="info-content">
+                                <h6>Datang Langsung</h6>
+                                <p>Kantor Desa Pagerkidul pada jam pelayanan</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi bi-person-fill"></i></div>
+                            <div class="info-content">
+                                <h6>Melalui Kepala Dusun</h6>
+                                <p>Sampaikan kepada Kepala Dusun di wilayah Anda (<a href="wilayah.html">lihat daftar Kasun</a>)</p>
+                            </div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <h6 class="fw-bold mb-2"><i class="bi bi-ticket-detailed-fill text-success me-2"></i>Riwayat Tiket Laporan Anda</h6>
+                        <div id="complaintHistory"></div>
                     </div>
                 </div>
-
-                <div class="info-item mb-0">
-                    <div class="info-icon"><i class="bi bi-person-fill"></i></div>
-                    <div class="info-content">
-                        <h6>Melalui Kepala Dusun</h6>
-                        <p>Sampaikan kepada Kepala Dusun di wilayah tempat tinggal Anda</p>
-                    </div>
-                </div>
-
             </div>
 
         </div>
@@ -383,14 +455,8 @@
     ============================ -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
-    <script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
         AOS.init({
             duration: 550,
             once: true,

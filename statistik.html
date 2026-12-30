@@ -24,13 +24,8 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Leaflet  -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
-    <link rel="icon" href="assets/images/logo-pacitan.jpg">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
-
-
-    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<link rel="icon" href="assets/images/logo-pacitan.jpg">
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 </head>
 <body>
 
@@ -135,6 +130,38 @@
 
             </div>
 
+            <!-- Ringkasan KPI Demografi -->
+            <div class="row g-4 mb-5">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                        <h3>3.240</h3>
+                        <p>Total Penduduk</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-gender-male"></i></div>
+                        <h3>1.635</h3>
+                        <p>Laki-laki (50,5%)</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-gender-female"></i></div>
+                        <h3>1.605</h3>
+                        <p>Perempuan (49,5%)</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-person-workspace"></i></div>
+                        <h3>2.330</h3>
+                        <p>Usia Produktif (71,9%)</p>
+                    </div>
+                </div>
+            </div>
+
             <div class="row g-4" id="demografi">
 
                 <!-- Pendidikan -->
@@ -193,6 +220,48 @@
                     </div>
                 </div>
 
+            </div>
+
+            <!-- TRANSPARANSI APBDes -->
+            <div class="mt-5 pt-4" id="apbdes" data-aos="fade-up">
+                <div class="section-title mb-4">
+                    <h2>Transparansi APBDes</h2>
+                    <p>
+                        Komitmen keterbukaan informasi Anggaran Pendapatan dan Belanja Desa (APBDes) Pagerkidul.
+                        Rincian realisasi anggaran tahun berjalan akan diperbarui setelah publikasi resmi dari Pemerintah Desa.
+                    </p>
+                </div>
+
+                <div class="chart-card">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 pb-3 border-bottom">
+                        <h4 class="mb-0 pb-0 border-0"><i class="bi bi-cash-stack"></i> Ringkasan APBDes Tahun Anggaran 2026</h4>
+                        <span class="dusun-status"><i class="bi bi-clock-history"></i> Menunggu publikasi angka resmi</span>
+                    </div>
+
+                    <div class="apbdes-item">
+                        <div class="d-flex justify-content-between small fw-semibold">
+                            <span>Bidang Penyelenggaraan Pemerintahan Desa</span>
+                            <span class="text-secondary">Data menyusul</span>
+                        </div>
+                        <div class="apbdes-bar-track"><div class="apbdes-bar-fill" style="width: 35%"></div></div>
+                    </div>
+
+                    <div class="apbdes-item">
+                        <div class="d-flex justify-content-between small fw-semibold">
+                            <span>Bidang Pelaksanaan Pembangunan Desa</span>
+                            <span class="text-secondary">Data menyusul</span>
+                        </div>
+                        <div class="apbdes-bar-track"><div class="apbdes-bar-fill" style="width: 45%"></div></div>
+                    </div>
+
+                    <div class="apbdes-item">
+                        <div class="d-flex justify-content-between small fw-semibold">
+                            <span>Bidang Pembinaan &amp; Pemberdayaan Masyarakat</span>
+                            <span class="text-secondary">Data menyusul</span>
+                        </div>
+                        <div class="apbdes-bar-track"><div class="apbdes-bar-fill" style="width: 20%"></div></div>
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -318,10 +387,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-
-    <script>
+<script>
         AOS.init({
             duration: 550,
             once: true,
