@@ -50,7 +50,7 @@
 
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-label="Toggle navigasi">
 
                 <span class="navbar-toggler-icon"></span>
 
@@ -68,7 +68,6 @@
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="sejarah.html">Sejarah</a></li>
-                            <li><a class="dropdown-item" href="profil.html#wilayah">Wilayah</a></li>
                             <li><a class="dropdown-item" href="profil.html#visi-misi">Visi &amp; Misi</a></li>
                         </ul>
                     </li>
@@ -80,9 +79,8 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Data Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="statistik.html#demografi">Demografi</a></li>
-                            <li><a class="dropdown-item" href="statistik.html">Statistik</a></li>
-                            <li><a class="dropdown-item" href="index.html#statistik-singkat">Wilayah</a></li>
+                            <li><a class="dropdown-item" href="statistik.html">Statistik &amp; Demografi</a></li>
+                            <li><a class="dropdown-item" href="wilayah.html">Wilayah</a></li>
                         </ul>
                     </li>
 
@@ -100,7 +98,6 @@
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="potensi.html">Ekonomi Lokal</a></li>
                             <li><a class="dropdown-item" href="umkm.html">UMKM Desa</a></li>
-                            <li><a class="dropdown-item" href="potensi.html#wisata">Wisata Alam</a></li>
                         </ul>
                     </li>
 
@@ -127,15 +124,15 @@
 
         <div class="container">
 
-            <div class="section-title" data-aos="fade-up">
-                <h2>Berita &amp; Pengumuman</h2>
+            <div class="section-title">
+                <h1>Berita &amp; Pengumuman</h1>
                 <p>
                     Kabar kegiatan dan pengumuman resmi dari
                     Pemerintah Desa Pagerkidul.
                 </p>
             </div>
 
-            <div class="chart-card text-center" data-aos="fade-up">
+            <div class="chart-card text-center">
 
                 <i class="bi bi-megaphone-fill" style="font-size: 44px; color: var(--primary);"></i>
 
@@ -241,13 +238,9 @@
                     <h5>Ikuti Kami</h5>
 
                     <div class="social">
-
-                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-
-                        <a href="#"><i class="bi bi-facebook"></i></a>
-
-                        <a href="#"><i class="bi bi-youtube"></i></a>
-
+                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener" aria-label="Instagram Desa Pagerkidul"><i class="bi bi-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="Facebook Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-facebook"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="YouTube Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-youtube"></i></a>
                     </div>
 
                 </div>
@@ -280,9 +273,9 @@
 
     <script>
         AOS.init({
-            duration: 800,
+            duration: 550,
             once: true,
-            offset: 100
+            offset: 40
         });
     </script>
 

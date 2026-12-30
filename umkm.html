@@ -50,7 +50,7 @@
 
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-label="Toggle navigasi">
 
                 <span class="navbar-toggler-icon"></span>
 
@@ -68,7 +68,6 @@
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="sejarah.html">Sejarah</a></li>
-                            <li><a class="dropdown-item" href="profil.html#wilayah">Wilayah</a></li>
                             <li><a class="dropdown-item" href="profil.html#visi-misi">Visi &amp; Misi</a></li>
                         </ul>
                     </li>
@@ -80,9 +79,8 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Data Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="statistik.html#demografi">Demografi</a></li>
-                            <li><a class="dropdown-item" href="statistik.html">Statistik</a></li>
-                            <li><a class="dropdown-item" href="index.html#statistik-singkat">Wilayah</a></li>
+                            <li><a class="dropdown-item" href="statistik.html">Statistik &amp; Demografi</a></li>
+                            <li><a class="dropdown-item" href="wilayah.html">Wilayah</a></li>
                         </ul>
                     </li>
 
@@ -100,7 +98,6 @@
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="potensi.html">Ekonomi Lokal</a></li>
                             <li><a class="dropdown-item" href="umkm.html">UMKM Desa</a></li>
-                            <li><a class="dropdown-item" href="potensi.html#wisata">Wisata Alam</a></li>
                         </ul>
                     </li>
 
@@ -122,13 +119,13 @@
         UMKM SHOWCASE
 =========================================== -->
 
-    <section class="umkm-showcase page-first" id="umkm" data-aos="fade-up">
+    <section class="umkm-showcase page-first" id="umkm">
 
         <div class="container">
 
             <div class="section-title">
 
-                <h2>Produk Unggulan UMKM</h2>
+                <h1>Produk Unggulan UMKM</h1>
 
                 <p>
                     Berbagai produk unggulan hasil karya masyarakat
@@ -416,11 +413,11 @@
 
             <div class="text-center mt-5">
 
-                <a href="#" class="btn btn-success px-5">
+                <a href="potensi.html" class="btn btn-success px-5">
 
-                    <i class="bi bi-shop me-2"></i>
+                    <i class="bi bi-compass me-2"></i>
 
-                    Lihat Semua Produk
+                    Lihat Potensi Desa Lainnya
 
                 </a>
 
@@ -519,13 +516,9 @@
                     <h5>Ikuti Kami</h5>
 
                     <div class="social">
-
-                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-
-                        <a href="#"><i class="bi bi-facebook"></i></a>
-
-                        <a href="#"><i class="bi bi-youtube"></i></a>
-
+                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener" aria-label="Instagram Desa Pagerkidul"><i class="bi bi-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="Facebook Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-facebook"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="YouTube Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-youtube"></i></a>
                     </div>
 
                 </div>
@@ -558,9 +551,9 @@
 
     <script>
         AOS.init({
-            duration: 800,
+            duration: 550,
             once: true,
-            offset: 100
+            offset: 40
         });
     </script>
 

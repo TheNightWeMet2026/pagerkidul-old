@@ -49,7 +49,7 @@
 
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-label="Toggle navigasi">
 
                 <span class="navbar-toggler-icon"></span>
 
@@ -67,7 +67,6 @@
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profil Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="sejarah.html">Sejarah</a></li>
-                            <li><a class="dropdown-item" href="profil.html#wilayah">Wilayah</a></li>
                             <li><a class="dropdown-item" href="profil.html#visi-misi">Visi &amp; Misi</a></li>
                         </ul>
                     </li>
@@ -79,9 +78,8 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Data Desa<i class="bi bi-chevron-down nav-caret"></i></a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="statistik.html#demografi">Demografi</a></li>
-                            <li><a class="dropdown-item" href="statistik.html">Statistik</a></li>
-                            <li><a class="dropdown-item" href="index.html#statistik-singkat">Wilayah</a></li>
+                            <li><a class="dropdown-item" href="statistik.html">Statistik &amp; Demografi</a></li>
+                            <li><a class="dropdown-item" href="wilayah.html">Wilayah</a></li>
                         </ul>
                     </li>
 
@@ -99,7 +97,6 @@
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="potensi.html">Ekonomi Lokal</a></li>
                             <li><a class="dropdown-item" href="umkm.html">UMKM Desa</a></li>
-                            <li><a class="dropdown-item" href="potensi.html#wisata">Wisata Alam</a></li>
                         </ul>
                     </li>
 
@@ -149,23 +146,23 @@
 
         <div class="container hero-content">
 
-            <span class="hero-badge" data-aos="fade-down">
+            <span class="hero-badge">
                 <i class="bi bi-geo-alt-fill"></i>
                 Kecamatan Sudimoro &middot; Kabupaten Pacitan
             </span>
 
-            <h1 data-aos="fade-up">
+            <h1>
                 Selamat Datang di
                 <span>Desa Pagerkidul</span>
             </h1>
 
-            <p data-aos="fade-up" data-aos-delay="100">
+            <p>
                 Portal resmi Pemerintah Desa Pagerkidul sebagai pusat informasi,
                 pelayanan publik, transparansi pemerintahan, serta promosi potensi
                 desa kepada masyarakat.
             </p>
 
-            <div class="hero-button" data-aos="fade-up" data-aos-delay="200">
+            <div class="hero-button">
                 <a href="#profil" class="btn btn-success">Jelajahi Desa</a>
                 <a href="statistik.html" class="btn btn-glass">Dashboard Statistik</a>
             </div>
@@ -375,15 +372,15 @@
                             <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
                             <div class="info-content">
                                 <h6>Telepon</h6>
-                                <p>(0357) xxxx</p>
+                                <p>(0357) 000000</p>
                             </div>
                         </div>
 
                         <div class="info-item">
                             <div class="info-icon"><i class="bi bi-envelope-fill"></i></div>
                             <div class="info-content">
-<h6>Surel</h6>
-                                <p>pagerkidul.sudimoro@gmail.com</p>
+                                <h6>Surel</h6>
+                                <p><a href="mailto:pagerkidul.sudimoro@gmail.com">pagerkidul.sudimoro@gmail.com</a></p>
                             </div>
                         </div>
 
@@ -476,9 +473,9 @@
                     <h5>Ikuti Kami</h5>
 
                     <div class="social">
-                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-                        <a href="#"><i class="bi bi-facebook"></i></a>
-                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="https://instagram.com/pemdes_pagerkidul" target="_blank" rel="noopener" aria-label="Instagram Desa Pagerkidul"><i class="bi bi-instagram"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="Facebook Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-facebook"></i></a>
+                        <a href="javascript:void(0)" class="social-disabled" aria-disabled="true" aria-label="YouTube Desa Pagerkidul (segera hadir)" title="Segera hadir"><i class="bi bi-youtube"></i></a>
                     </div>
 
                 </div>
@@ -506,9 +503,9 @@
 
     <script>
         AOS.init({
-            duration: 800,
+            duration: 550,
             once: true,
-            offset: 100
+            offset: 40
         });
     </script>
 

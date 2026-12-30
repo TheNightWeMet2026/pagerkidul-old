@@ -37,6 +37,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
 }
 
 body {
@@ -123,6 +124,7 @@ section:nth-child(even)::before {
     margin-right: auto;
 }
 
+.section-title h1::after,
 .section-title h2::after {
 
     content: "";
@@ -156,6 +158,7 @@ section:nth-child(even)::before {
 
 }
 
+.section-title h1,
 .section-title h2 {
 
     margin-top: 18px;
@@ -203,8 +206,10 @@ section:nth-child(even)::before {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-shrink: 0;
+    white-space: nowrap;
 
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 700;
 
     color: var(--text) !important;
@@ -686,6 +691,14 @@ section:nth-child(even)::before {
 
     transition: .3s;
 
+    height: 100%;
+
+    min-height: 296px;
+
+    display: flex;
+
+    flex-direction: column;
+
 }
 
 .chart-card:hover {
@@ -747,7 +760,7 @@ section:nth-child(even)::before {
 
 .chart-donut canvas {
 
-    height: 340px !important;
+    height: 320px !important;
 
 }
 
@@ -1126,7 +1139,7 @@ section:nth-child(even)::before {
 
     border-radius: 22px;
 
-    padding: 32px;
+    padding: 32px 24px;
 
     text-align: center;
 
@@ -1137,6 +1150,14 @@ section:nth-child(even)::before {
     transition: .35s;
 
     height: 100%;
+
+    min-height: 296px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
 
 }
 
@@ -1179,6 +1200,8 @@ section:nth-child(even)::before {
 .staff-card span {
 
     display: inline-block;
+
+    margin-top: auto;
 
     padding: 6px 16px;
 
@@ -1917,6 +1940,7 @@ section:nth-child(even)::before {
 .info-content {
 
     flex: 1;
+    min-width: 0;
 
 }
 
@@ -1940,6 +1964,20 @@ section:nth-child(even)::before {
 
     line-height: 1.8;
 
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+}
+
+.info-content a {
+    color: var(--text-light);
+    overflow-wrap: anywhere;
+}
+
+.info-content a:hover {
+    color: var(--primary);
+    text-decoration: underline;
 }
 
 
@@ -2006,10 +2044,30 @@ section:nth-child(even)::before {
 
 .footer li {
 
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 
     color: #CBD5E1;
 
+}
+
+.footer li:has(> i) {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.footer li > i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--accent-light);
+}
+
+.footer .social a.social-disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .footer a {
@@ -2161,6 +2219,7 @@ section:nth-child(even)::before {
         font-size: 38px;
     }
 
+    .section-title h1,
     .section-title h2 {
         font-size: 32px;
     }
@@ -2207,8 +2266,25 @@ section:nth-child(even)::before {
         font-size: 32px;
     }
 
+    .section-title h1,
     .section-title h2 {
         font-size: 28px;
+    }
+
+    .stat-card {
+        padding: 22px 12px 18px;
+    }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 17.5px;
+        white-space: nowrap;
     }
 
     .hero-button {
@@ -2518,8 +2594,14 @@ section:not(:last-child)::after {
     background: rgba(255, 255, 255, .3);
 }
 
-.hero-prev { left: 26px; }
-.hero-next { right: 26px; }
+.hero-prev { left: 18px; }
+.hero-next { right: 18px; }
+
+@media (min-width: 768px) {
+    .hero-full .hero-content {
+        padding-inline: clamp(64px, 7vw, 92px);
+    }
+}
 
 .hero-dots {
     position: absolute;
@@ -2548,9 +2630,17 @@ section:not(:last-child)::after {
 }
 
 @media (max-width: 767.98px) {
+    .hero-full { padding: 112px 0 132px; }
     .hero-nav { display: none; }
-    .hero-slide-caption { right: 16px; bottom: 76px; font-size: 12px; }
-    .hero-full h1 { font-size: 38px; }
+    .hero-slide-caption {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 64px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    .hero-full h1 { font-size: 36px; }
 }
 
 /* ---------- Statistik singkat (setelah Visi & Misi) ---------- */
@@ -2712,33 +2802,225 @@ section:not(:last-child)::after {
     }
 }
 
-@media (min-width: 992px) and (max-width: 1249.98px) {
+@media (min-width: 992px) {
+    .navbar .nav-link {
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1399.98px) {
     .navbar-nav {
-        gap: 0;
+        gap: 2px;
     }
 
     .navbar .nav-link {
-        font-size: .9rem;
+        font-size: .875rem;
         padding-left: .5rem;
         padding-right: .5rem;
     }
 
     .navbar-brand {
-        font-size: 1.3rem;
+        font-size: 1.15rem;
+        gap: 10px;
     }
 
     .navbar-brand img {
-        width: 44px;
-        height: 44px;
+        width: 40px;
+        height: 40px;
     }
 }
 
+section[id],
 #visi-misi, #wilayah, #demografi, #wisata,
 #administrasi, #informasi, #pengaduan {
-    scroll-margin-top: 92px;
+    scroll-margin-top: 96px;
 }
 
 /* Section pertama halaman: beri ruang di bawah navbar fixed */
 .page-first {
     padding-top: 118px !important;
+}
+
+/* =====================================================
+   WILAYAH PER DUSUN (wilayah.html)
+===================================================== */
+
+.dusun-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+
+.dusun-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(26, 49, 44, .05);
+    transition: .25s;
+}
+
+.dusun-pill:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.dusun-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    border: 1px solid #E5E7EB;
+    box-shadow: var(--shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.dusun-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--accent-light));
+}
+
+.dusun-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 46px rgba(26, 49, 44, .11);
+}
+
+.dusun-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dusun-code {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #E0F3ED;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.dusun-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+}
+
+.dusun-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #FFF4E1;
+    color: #9A6700;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dusun-head-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #F9F6F0;
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+
+.dusun-head-info img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border: 3px solid #E0F3ED;
+    flex-shrink: 0;
+}
+
+.dusun-head-info small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.dusun-head-info strong {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.dusun-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.dusun-metric {
+    background: #FAF6F0;
+    border: 1px solid rgba(232, 220, 200, .7);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+}
+
+.dusun-metric small {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.dusun-metric span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
+}
+
+.dusun-desc {
+    margin: auto 0 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-light);
+}
+
+@media (max-width: 576px) {
+    .dusun-card {
+        padding: 22px 18px;
+    }
+
+    .dusun-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dusun-metrics {
+        grid-template-columns: 1fr;
+    }
 }
