@@ -421,10 +421,185 @@
         if (searchInput) searchInput.dispatchEvent(new Event("input"));
     }
 
+    // -------------------------------------------------
+    // 5. LIVE DOKUMEN PUBLIK (layanan.html#dokumen)
+    // -------------------------------------------------
+    async function hydrateDokumen() {
+        const wrap = document.getElementById("publicDokumenList");
+        if (!wrap) return;
+
+        const rows = await sbSelect("dokumen_desa", "select=*&published=eq.true&order=created_at.desc");
+        if (!Array.isArray(rows) || !rows.length) {
+            wrap.innerHTML = '<p class="text-secondary small mb-0">Belum ada dokumen publik yang diunggah. Dokumen resmi (APBDes, Perdes, Formulir Surat) akan tampil otomatis di sini setelah diunggah melalui Panel Admin.</p>';
+            return;
+        }
+
+        const fmtBytes = (b) => !b ? "" : b < 1048576 ? `${(b / 1024).toFixed(0)} KB` : `${(b / 1048576).toFixed(2)} MB`;
+        wrap.innerHTML = `<div class="row g-3">` + rows.map(d => `
+            <div class="col-md-6">
+                <div class="d-flex align-items-start gap-3 p-3 rounded-4 border bg-light h-100">
+                    <div class="info-icon" style="width:46px;height:46px;border-radius:12px;">
+                        <i class="bi bi-file-earmark-arrow-down-fill" style="font-size:20px;"></i>
+                    </div>
+                    <div class="flex-grow-1" style="min-width:0;">
+                        <span class="badge-category mb-1" style="padding:3px 10px;font-size:11px;">${escapeHtml(d.kategori || "Umum")}</span>
+                        <h6 class="fw-bold mb-1 text-truncate" title="${escapeHtml(d.judul)}">${escapeHtml(d.judul)}</h6>
+                        ${d.deskripsi ? `<p class="small text-secondary mb-2">${escapeHtml(d.deskripsi)}</p>` : ""}
+                        <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                            <small class="text-secondary">${escapeHtml(d.file_name)} ${fmtBytes(d.file_size) ? "· " + fmtBytes(d.file_size) : ""}</small>
+                            <a href="${escapeHtml(d.file_url)}" target="_blank" rel="noopener" class="btn btn-success btn-sm px-3">
+                                <i class="bi bi-download me-1"></i>Unduh
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join("") + `</div>`;
+    }
+
+    // -------------------------------------------------
+    // 6. LIVE PROFIL & SEJARAH (index.html, profil.html, sejarah.html)
+    // -------------------------------------------------
+    async function hydrateProfilAndSejarah() {
+        const rows = await sbSelect("profil_desa", "select=*&id=eq.1");
+        const p = Array.isArray(rows) ? rows[0] : null;
+        if (!p) return;
+
+        // Sejarah page
+        const sejarahSection = document.getElementById("sejarah");
+        if (sejarahSection && p.sejarah && p.sejarah.trim()) {
+            const card = sejarahSection.querySelector(".chart-card");
+            if (card) {
+                card.classList.remove("text-center");
+                card.innerHTML = `<div style="white-space: pre-line; line-height: 1.9; font-size: 15.5px; color: var(--text);">${escapeHtml(p.sejarah)}</div>`;
+            }
+        }
+
+        // Visi & Misi on index.html / profil.html
+        const visionP = document.querySelector(".vision-box p");
+        if (visionP && p.visi) visionP.textContent = p.visi;
+        const missionList = document.querySelector(".mission-list");
+        if (missionList && Array.isArray(p.misi) && p.misi.length) {
+            missionList.innerHTML = p.misi.map(m =>
+                `<div class="mission-item"><i class="bi bi-check-circle-fill"></i>${escapeHtml(m)}</div>`
+            ).join("");
+        }
+    }
+
+    // -------------------------------------------------
+    // 7. LIVE PERANGKAT DESA (perangkat.html)
+    // -------------------------------------------------
+    async function hydratePerangkat() {
+        const sec = document.getElementById("perangkat");
+        if (!sec) return;
+        const rows = await sbSelect("perangkat_desa", "select=*&order=urutan.asc");
+        if (!Array.isArray(rows) || !rows.length) return;
+
+        const chief = rows.find(r => (r.bagian || "").toLowerCase() === "pimpinan") || rows[0];
+        const staff = rows.filter(r => r.id !== chief.id);
+
+        const chiefCard = sec.querySelector(".chief-card");
+        if (chiefCard && chief) {
+            chiefCard.innerHTML = `
+                <img src="${escapeHtml(chief.foto_url || 'assets/images/staff-placeholder.svg')}" alt="${escapeHtml(chief.nama)}, ${escapeHtml(chief.jabatan)}">
+                <h3>${escapeHtml(chief.nama)}</h3>
+                <span>${escapeHtml(chief.jabatan)}</span>
+            `;
+        }
+
+        const grid = sec.querySelector(".row.g-4");
+        if (grid && staff.length) {
+            grid.innerHTML = staff.map(s => `
+                <div class="col-lg-3 col-md-6" data-filter-item data-category="${escapeHtml((s.bagian || 'staf').toLowerCase())}">
+                    <div class="staff-card">
+                        <img src="${escapeHtml(s.foto_url || 'assets/images/staff-placeholder.svg')}" alt="${escapeHtml(s.nama)}, ${escapeHtml(s.jabatan)}">
+                        <h5>${escapeHtml(s.nama)}</h5>
+                        <span>${escapeHtml(s.jabatan)}</span>
+                    </div>
+                </div>
+            `).join("");
+
+            const searchInput = sec.querySelector("[data-filter-search]");
+            if (searchInput) searchInput.dispatchEvent(new Event("input"));
+        }
+    }
+
+    // -------------------------------------------------
+    // 8. LIVE POTENSI DESA (potensi.html)
+    // -------------------------------------------------
+    async function hydratePotensi() {
+        const sec = document.getElementById("potensi");
+        if (!sec) return;
+        const grid = sec.querySelector(".row.g-4");
+        if (!grid) return;
+
+        const rows = await sbSelect("potensi", "select=*&order=id.asc");
+        if (!Array.isArray(rows) || !rows.length) return;
+
+        const iconMap = {
+            pertanian: "bi-flower1",
+            peternakan: "bi-house-heart-fill",
+            umkm: "bi-shop",
+            wisata: "bi-tree-fill",
+        };
+
+        grid.innerHTML = rows.map(p => {
+            const cat = (p.kategori || "").toLowerCase();
+            const icon = iconMap[cat] || "bi-stars";
+            return `
+                <div class="col-lg-3 col-md-6" ${cat === "wisata" ? 'id="wisata"' : ""}>
+                    <div class="potensi-card">
+                        <img src="${escapeHtml(p.foto_url || 'assets/images/desa.jpg')}" alt="${escapeHtml(p.judul)}">
+                        <div class="potensi-content">
+                            <div class="potensi-icon"><i class="bi ${icon}"></i></div>
+                            <h4>${escapeHtml(p.judul)}</h4>
+                            <p>${escapeHtml(p.deskripsi || "")}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // -------------------------------------------------
+    // 9. LIVE STATISTIK DEMOGRAFI (statistik.html)
+    // -------------------------------------------------
+    async function hydrateStatistik() {
+        if (!document.getElementById("demografi") || typeof Chart === "undefined") return;
+        const rows = await sbSelect("statistik", "select=*&order=id.asc");
+        if (!Array.isArray(rows) || !rows.length) return;
+
+        const byCat = {};
+        rows.forEach(r => {
+            const k = (r.kategori || "").toLowerCase();
+            if (!byCat[k]) byCat[k] = [];
+            byCat[k].push(r);
+        });
+
+        const updateChart = (canvasId, items, withCountLabel = false) => {
+            if (!items || !items.length) return;
+            const chart = Chart.getChart(canvasId);
+            if (!chart) return;
+            chart.data.labels = items.map(i => withCountLabel ? `${i.label} (${Number(i.nilai).toLocaleString("id-ID")})` : i.label);
+            chart.data.datasets[0].data = items.map(i => Number(i.nilai) || 0);
+            chart.update();
+        };
+
+        updateChart("pendidikanChart", byCat.pendidikan);
+        updateChart("pekerjaanChart", byCat.pekerjaan);
+        updateChart("umurChart", byCat.umur);
+        updateChart("genderChart", byCat.gender, true);
+    }
+
     // Run non-blocking hydration on DOMContentLoaded
     document.addEventListener("DOMContentLoaded", () => {
         hydrateWilayah().catch(() => {});
         initBeritaSearch();
         hydrateUmkm().catch(() => {});
+        hydrateDokumen().catch(() => {});
+        hydrateProfilAndSejarah().catch(() => {});
+        hydratePerangkat().catch(() => {});
+        hydratePotensi().catch(() => {});
+        setTimeout(() => hydrateStatistik().catch(() => {}), 250);
     });
 })();
