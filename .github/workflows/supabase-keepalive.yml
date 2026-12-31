@@ -1,0 +1,20 @@
+name: Supabase Free-Tier Keep-Alive
+
+on:
+  schedule:
+    # Ping setiap 4 hari sekali agar Supabase Free Tier tidak auto-pause (batas inaktif 7 hari)
+    - cron: '0 2 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase public REST endpoint
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://ebxyzyneecndgmnuzxap.supabase.co/rest/v1/profil_desa?select=id&limit=1" \
+            -H "apikey: sb_publishable_Mz1OyvskAkD4y3Lr-GOQsg_kWvRIrbm" \
+            -H "Authorization: Bearer sb_publishable_Mz1OyvskAkD4y3Lr-GOQsg_kWvRIrbm")
+          echo "Supabase keep-alive HTTP status: $STATUS"
+          test "$STATUS" -eq 200

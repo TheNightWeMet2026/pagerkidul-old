@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://pagerkidul-pacitan.desa.id/sitemap.xml
