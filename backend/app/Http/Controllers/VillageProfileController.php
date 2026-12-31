@@ -13,4 +13,11 @@ class VillageProfileController extends Controller
 
         return view('profile.index', compact('profile'));
     }
+
+    public function history(): View
+    {
+        $profile = VillageProfile::query()->first();
+
+        return view('profile.history', compact('profile'));
+    }
 }

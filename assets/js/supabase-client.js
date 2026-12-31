@@ -118,16 +118,28 @@
     }
 
     // -------------------------------------------------
-    // 3. LIVE BERITA & PENGUMUMAN (berita.html)
+    // 3. LIVE BERITA & PENGUMUMAN + SERVER-SIDE SEARCH (berita.html)
     // -------------------------------------------------
-    async function hydrateBerita() {
-        const beritaSection = document.getElementById("berita");
-        if (!beritaSection) return;
-        const grid = beritaSection.querySelector(".row.g-4");
-        if (!grid) return;
+    function initBeritaSearch() {
+        const app = document.getElementById("beritaApp");
+        if (!app) return;
 
-        const rows = await sbSelect("berita", "select=*&published=eq.true&order=created_at.desc");
-        if (!Array.isArray(rows) || !rows.length) return;
+        const form = document.getElementById("newsSearchForm");
+        const input = document.getElementById("newsSearchInput");
+        const clearBtn = document.getElementById("newsSearchClear");
+        const sortSelect = document.getElementById("newsSortSelect");
+        const catBtns = Array.from(app.querySelectorAll("[data-news-cat]"));
+        const grid = document.getElementById("newsGrid");
+        const summaryEl = document.getElementById("newsResultSummary");
+        const syncBadge = document.getElementById("newsSyncBadge");
+        const emptyState = document.getElementById("newsEmptyState");
+        const emptyMsg = document.getElementById("newsEmptyMessage");
+        const resetBtn = document.getElementById("newsResetBtn");
+
+        let activeCat = "all";
+        let activeSort = "desc";
+        let debounceTimer = null;
+        let activeRequestId = 0;
 
         const labelCat = (c) => {
             const k = String(c || "pengumuman").toLowerCase();
@@ -135,6 +147,20 @@
             if (k === "kegiatan") return "Kegiatan";
             return "Pengumuman";
         };
+
+        function highlightText(text, query) {
+            const safe = escapeHtml(text);
+            const cleanQ = query.trim();
+            if (!cleanQ) return safe;
+            const escapedQ = cleanQ.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return safe.replace(new RegExp(`(${escapedQ})`, "gi"), '<mark class="search-highlight">$1</mark>');
+        }
+
+        function setSyncState(mode, text) {
+            if (!syncBadge) return;
+            syncBadge.className = "db-sync-pill" + (mode === "loading" ? " is-loading" : mode === "offline" ? " is-offline" : "");
+            syncBadge.innerHTML = `<span class="db-sync-dot"></span>${escapeHtml(text)}`;
+        }
 
         // Ensure dynamic modal exists
         let modalEl = document.getElementById("dynamicNewsModal");
@@ -164,51 +190,172 @@
             document.body.appendChild(modalEl);
         }
 
-        grid.innerHTML = rows.map((b, i) => {
-            const cat = String(b.kategori || "pengumuman").toLowerCase();
-            const dateStr = b.created_at
-                ? new Date(b.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })
-                : "Terbaru";
-            const summary = b.ringkasan || (b.isi ? b.isi.slice(0, 175) + (b.isi.length > 175 ? "…" : "") : "");
-            return `
-                <div class="col-md-6" data-filter-item data-category="${escapeHtml(cat)}">
-                    <article class="news-card">
-                        <img src="${escapeHtml(b.foto_url || 'assets/images/desa.jpg')}" alt="${escapeHtml(b.judul)}" class="news-card-img">
-                        <div class="news-card-body">
-                            <div class="news-meta">
-                                <span class="badge-category mb-0">${escapeHtml(labelCat(cat))}</span>
-                                <span><i class="bi bi-calendar3 me-1"></i>${escapeHtml(dateStr)}</span>
-                            </div>
-                            <h3>${escapeHtml(b.judul)}</h3>
-                            <p>${escapeHtml(summary)}</p>
-                            <button type="button" class="btn btn-outline-success btn-sm align-self-start mt-auto px-3" data-open-news="${i}">
-                                Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
-                            </button>
-                        </div>
-                    </article>
-                </div>
-            `;
-        }).join("");
+        function renderRows(rows, query) {
+            if (!rows.length) {
+                grid.innerHTML = "";
+                emptyState?.classList.remove("d-none");
+                if (emptyMsg) {
+                    emptyMsg.textContent = query
+                        ? `Tidak ada berita yang cocok dengan kata kunci "${query}".`
+                        : "Belum ada berita pada kategori ini.";
+                }
+                if (summaryEl) summaryEl.textContent = "Menampilkan 0 berita & pengumuman";
+                return;
+            }
 
-        grid.querySelectorAll("[data-open-news]").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const b = rows[Number(btn.getAttribute("data-open-news"))];
-                if (!b) return;
-                document.getElementById("dynamicNewsTitle").textContent = b.judul;
+            emptyState?.classList.add("d-none");
+            if (summaryEl) {
+                const suffix = query ? ` untuk "${query}"` : "";
+                summaryEl.textContent = `Menampilkan ${rows.length} berita & pengumuman${suffix}`;
+            }
+
+            grid.innerHTML = rows.map((b, i) => {
+                const cat = String(b.kategori || "pengumuman").toLowerCase();
                 const dateStr = b.created_at
                     ? new Date(b.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })
-                    : "";
-                document.getElementById("dynamicNewsMeta").textContent = `${dateStr} · Pemerintah Desa Pagerkidul`;
-                document.getElementById("dynamicNewsBody").textContent = b.isi || b.ringkasan || "";
-                if (typeof bootstrap !== "undefined") {
-                    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    : "Terbaru";
+                const rawSummary = b.ringkasan || (b.isi ? b.isi.slice(0, 175) + (b.isi.length > 175 ? "…" : "") : "");
+                return `
+                    <div class="col-md-6">
+                        <article class="news-card">
+                            <img src="${escapeHtml(b.foto_url || 'assets/images/desa.jpg')}" alt="${escapeHtml(b.judul)}" class="news-card-img">
+                            <div class="news-card-body">
+                                <div class="news-meta">
+                                    <span class="badge-category mb-0">${escapeHtml(labelCat(cat))}</span>
+                                    <span><i class="bi bi-calendar3 me-1"></i>${escapeHtml(dateStr)}</span>
+                                </div>
+                                <h3>${highlightText(b.judul, query)}</h3>
+                                <p>${highlightText(rawSummary, query)}</p>
+                                <button type="button" class="btn btn-outline-success btn-sm align-self-start mt-auto px-3" data-open-news="${i}">
+                                    Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                `;
+            }).join("");
+
+            grid.querySelectorAll("[data-open-news]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const b = rows[Number(btn.getAttribute("data-open-news"))];
+                    if (!b) return;
+                    document.getElementById("dynamicNewsTitle").textContent = b.judul;
+                    const dateStr = b.created_at
+                        ? new Date(b.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })
+                        : "";
+                    document.getElementById("dynamicNewsMeta").textContent = `${dateStr} · ${labelCat(b.kategori)} · Pemerintah Desa Pagerkidul`;
+                    document.getElementById("dynamicNewsBody").textContent = b.isi || b.ringkasan || "";
+                    if (typeof bootstrap !== "undefined") {
+                        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    }
+                });
+            });
+        }
+
+        function filterFallbackDom(query) {
+            const items = Array.from(grid.querySelectorAll("[data-news-fallback]"));
+            if (!items.length) return;
+            const q = query.trim().toLowerCase();
+            let visible = 0;
+            items.forEach(item => {
+                const cat = (item.getAttribute("data-category") || "").toLowerCase();
+                const matchCat = activeCat === "all" || cat === activeCat;
+                const matchQ = !q || item.textContent.toLowerCase().includes(q);
+                const show = matchCat && matchQ;
+                item.classList.toggle("d-none", !show);
+                if (show) visible++;
+            });
+            emptyState?.classList.toggle("d-none", visible > 0);
+            if (summaryEl) summaryEl.textContent = `Menampilkan ${visible} berita & pengumuman (mode lokal)`;
+        }
+
+        async function querySupabase() {
+            const reqId = ++activeRequestId;
+            const rawQ = (input?.value || "").trim();
+            clearBtn?.classList.toggle("d-none", !rawQ);
+
+            setSyncState("loading", rawQ ? "Menelusuri database..." : "Menyinkronkan database...");
+
+            try {
+                const params = new URLSearchParams();
+                params.set("select", "*");
+                params.set("published", "eq.true");
+                params.set("order", `created_at.${activeSort}`);
+
+                if (activeCat !== "all") {
+                    params.set("kategori", `eq.${activeCat}`);
                 }
+
+                if (rawQ) {
+                    // Sanitize characters reserved by PostgREST logic expressions
+                    const safeQ = rawQ.replace(/[,()*]/g, " ").trim();
+                    if (safeQ) {
+                        params.set("or", `(judul.ilike.*${safeQ}*,ringkasan.ilike.*${safeQ}*,isi.ilike.*${safeQ}*)`);
+                    }
+                }
+
+                const rows = await sbSelect("berita", params.toString());
+                if (reqId !== activeRequestId) return;
+                renderRows(Array.isArray(rows) ? rows : [], rawQ);
+                setSyncState("live", "Tersinkron Database Supabase");
+            } catch (_) {
+                if (reqId !== activeRequestId) return;
+                filterFallbackDom(rawQ);
+                setSyncState("offline", "Mode Offline (Data Lokal)");
+            }
+        }
+
+        form?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            clearTimeout(debounceTimer);
+            querySupabase();
+        });
+
+        input?.addEventListener("input", () => {
+            clearBtn?.classList.toggle("d-none", !input.value.trim());
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(querySupabase, 300);
+        });
+
+        input?.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && input.value) {
+                input.value = "";
+                querySupabase();
+            }
+        });
+
+        clearBtn?.addEventListener("click", () => {
+            if (input) {
+                input.value = "";
+                input.focus();
+            }
+            querySupabase();
+        });
+
+        catBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                catBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCat = (btn.getAttribute("data-news-cat") || "all").toLowerCase();
+                querySupabase();
             });
         });
 
-        // Re-trigger active filter if user typed/clicked
-        const searchInput = beritaSection.querySelector("[data-filter-search]");
-        if (searchInput) searchInput.dispatchEvent(new Event("input"));
+        sortSelect?.addEventListener("change", () => {
+            activeSort = sortSelect.value === "asc" ? "asc" : "desc";
+            querySupabase();
+        });
+
+        resetBtn?.addEventListener("click", () => {
+            if (input) input.value = "";
+            activeCat = "all";
+            activeSort = "desc";
+            if (sortSelect) sortSelect.value = "desc";
+            catBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-news-cat") === "all"));
+            querySupabase();
+        });
+
+        querySupabase();
     }
 
     // -------------------------------------------------
@@ -277,7 +424,7 @@
     // Run non-blocking hydration on DOMContentLoaded
     document.addEventListener("DOMContentLoaded", () => {
         hydrateWilayah().catch(() => {});
-        hydrateBerita().catch(() => {});
+        initBeritaSearch();
         hydrateUmkm().catch(() => {});
     });
 })();

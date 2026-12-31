@@ -1,14 +1,8 @@
 <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container">
         <a class="navbar-brand" href="{{ route('home') }}">
-            <img
-                src="{{ asset('assets/images/logo-pacitan.jpg') }}"
-                alt="Logo Desa Pagerkidul"
-            >
-
-            <span>
-                {{ $profile?->village_name ?? 'Desa Pagerkidul' }}
-            </span>
+            <img src="{{ asset('assets/images/logo-pacitan.jpg') }}" alt="Logo Desa Pagerkidul">
+            <span>{{ $profile?->village_name ?? 'Desa Pagerkidul' }}</span>
         </a>
 
         <button
@@ -18,76 +12,93 @@
             data-bs-target="#navbarMenu"
             aria-controls="navbarMenu"
             aria-expanded="false"
-            aria-label="Buka navigasi"
+            aria-label="Toggle navigasi"
         >
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div
-            class="collapse navbar-collapse"
-            id="navbarMenu"
-        >
-            <ul class="navbar-nav ms-auto align-items-lg-center">
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav mx-auto align-items-lg-center">
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
+                </li>
+
+                <li class="nav-item dropdown">
                     <a
-                        class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                        href="{{ route('home') }}"
+                        class="nav-link dropdown-toggle {{ request()->routeIs('profile.*', 'history.*') ? 'active' : '' }}"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
                     >
-                        Beranda
+                        Profil Desa<i class="bi bi-chevron-down nav-caret"></i>
                     </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('history.index') }}">Sejarah</a></li>
+                        <li><a class="dropdown-item" href="{{ route('profile.index') }}#visi-misi">Visi &amp; Misi</a></li>
+                    </ul>
                 </li>
 
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('officials.*') ? 'active' : '' }}" href="{{ route('officials.index') }}">Pemerintahan</a>
+                </li>
+
+                <li class="nav-item dropdown">
                     <a
-                        class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}"
-                        href="{{ route('profile.index') }}"
+                        class="nav-link dropdown-toggle {{ request()->routeIs('statistics.*', 'hamlets.*') ? 'active' : '' }}"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
                     >
-                        Profil Desa
+                        Data Desa<i class="bi bi-chevron-down nav-caret"></i>
                     </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('statistics.index') }}">Statistik &amp; Demografi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('hamlets.index') }}">Wilayah</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a
+                        class="nav-link dropdown-toggle {{ request()->routeIs('services.*') ? 'active' : '' }}"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        Layanan Publik<i class="bi bi-chevron-down nav-caret"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('services.index') }}#administrasi">Administrasi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('services.index') }}#informasi">Informasi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('services.index') }}#pengaduan">Pengaduan</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a
+                        class="nav-link dropdown-toggle {{ request()->routeIs('potentials.*', 'umkms.*') ? 'active' : '' }}"
+                        href="#"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        Potensi Desa<i class="bi bi-chevron-down nav-caret"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('potentials.index') }}">Ekonomi Lokal</a></li>
+                        <li><a class="dropdown-item" href="{{ route('umkms.index') }}">UMKM Desa</a></li>
+                    </ul>
                 </li>
 
                 <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('officials.*') ? 'active' : '' }}"
-                        href="{{ route('officials.index') }}"
-                    >
-                        Perangkat Desa
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('statistics.*') ? 'active' : '' }}"
-                        href="{{ route('statistics.index') }}"
-                    >
-                        Data Desa 
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('potentials.*') ? 'active' : '' }}"
-                        href="{{ route('potentials.index') }}"
-                    >
-                        Potensi Desa
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a
-                        class="nav-link {{ request()->routeIs('umkms.*') ? 'active' : '' }}"
-                        href="{{ route('umkms.index') }}"
-                    >
-                        UMKM Desa
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('posts.*') ? 'active' : '' }}" href="{{ route('posts.index') }}">Berita &amp; Pengumuman</a>
                 </li>
             </ul>
 
-            <a
-                class="btn btn-login ms-lg-4"
-                href="{{ url('/admin') }}"
-            >
-                Login Admin
+            <a class="btn btn-success btn-sm px-3 ms-lg-2 mt-2 mt-lg-0" href="{{ url('/admin') }}">
+                <i class="bi bi-shield-lock me-1"></i>Admin
             </a>
         </div>
     </div>

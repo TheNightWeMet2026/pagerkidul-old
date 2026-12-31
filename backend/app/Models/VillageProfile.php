@@ -9,6 +9,7 @@ class VillageProfile extends Model
     protected $fillable = [
         'village_name',
         'description',
+        'history',
         'vision',
         'missions',
         'address',

@@ -3453,3 +3453,188 @@ section[id],
         flex: 1 1 100%;
     }
 }
+
+/* =====================================================
+   BERITA — ENHANCED SEARCH & DB SYNC TOOLBAR
+===================================================== */
+
+.news-search-panel {
+    background: #fff;
+    border-radius: 24px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(26, 49, 44, .07);
+    margin-bottom: 32px;
+}
+
+.news-search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FAF6F0;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+    transition: border-color .22s, box-shadow .22s, background-color .22s;
+}
+
+.news-search-form:focus-within {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(66, 132, 117, .14);
+}
+
+.news-search-icon {
+    color: var(--primary);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.news-search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    color: var(--text);
+    padding: 8px 4px;
+}
+
+.news-search-input::placeholder {
+    color: #7A8F89;
+}
+
+.news-search-clear {
+    border: none;
+    background: rgba(26, 49, 44, .08);
+    color: var(--text);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color .2s;
+}
+
+.news-search-clear:hover {
+    background: rgba(26, 49, 44, .16);
+}
+
+.news-search-submit {
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.news-search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(232, 220, 200, .75);
+}
+
+.news-sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.news-sort-select {
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FAF6F0;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 7px 32px 7px 14px;
+    cursor: pointer;
+}
+
+.news-sort-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(66, 132, 117, .14);
+}
+
+.news-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.db-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #E0F3ED;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.db-sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A34A;
+    display: inline-block;
+}
+
+.db-sync-pill.is-loading .db-sync-dot {
+    background: #D97706;
+    animation: pulseDot 1s infinite;
+}
+
+.db-sync-pill.is-offline {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.db-sync-pill.is-offline .db-sync-dot {
+    background: #D97706;
+}
+
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+.search-highlight {
+    background: #FEF08A;
+    color: var(--text);
+    padding: 0 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 576px) {
+    .news-search-panel {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .news-search-form {
+        padding: 5px 5px 5px 14px;
+    }
+
+    .news-search-submit {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}

@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Hamlet;
 use App\Models\Official;
+use App\Models\Post;
 use App\Models\Potential;
 use App\Models\Statistic;
 use App\Models\Umkm;
@@ -170,6 +172,54 @@ class DatabaseSeeder extends Seeder
                 ['product_name' => $umkm['product_name']],
                 [...$umkm, 'sort_order' => $i, 'is_active' => true]
             );
+        }
+
+        // --- Hamlets (5 Dusun Resmi Desa Pagerkidul) ---
+        $hamlets = [
+            ['code' => 'Dusun 01', 'name' => 'Dusun Krajan', 'head_name' => 'Triono', 'head_photo' => 'assets/images/perangkat-triono.jpg', 'sort_order' => 1],
+            ['code' => 'Dusun 02', 'name' => 'Dusun Pagergunung', 'head_name' => 'Ali Imron', 'head_photo' => 'assets/images/perangkat-ali-imron.jpg', 'sort_order' => 2],
+            ['code' => 'Dusun 03', 'name' => 'Dusun Worawari', 'head_name' => 'Suyanto', 'head_photo' => 'assets/images/perangkat-suyanto.jpg', 'sort_order' => 3],
+            ['code' => 'Dusun 04', 'name' => 'Dusun Nglumpang', 'head_name' => 'Tuwadi', 'head_photo' => 'assets/images/perangkat-tuwadi.jpg', 'sort_order' => 4],
+            ['code' => 'Dusun 05', 'name' => 'Dusun Gemaharjo', 'head_name' => 'Suprapto', 'head_photo' => 'assets/images/perangkat-suprapto.jpg', 'sort_order' => 5],
+        ];
+
+        foreach ($hamlets as $hamlet) {
+            Hamlet::updateOrCreate(
+                ['code' => $hamlet['code']],
+                [
+                    ...$hamlet,
+                    'description' => 'Profil batas wilayah, fasilitas umum, dan potensi spesifik ' . $hamlet['name'] . ' akan ditampilkan setelah data resmi dari Pemerintah Desa selesai dihimpun.',
+                    'is_active' => true,
+                ]
+            );
+        }
+
+        // --- Posts (Berita & Pengumuman Awal) ---
+        $posts = [
+            [
+                'slug' => 'peluncuran-website-resmi-desa-pagerkidul',
+                'title' => 'Peluncuran Website Resmi Pemerintah Desa Pagerkidul',
+                'category' => 'pengumuman',
+                'excerpt' => 'Pemerintah Desa Pagerkidul menghadirkan portal resmi digital sebagai pusat informasi profil desa, transparansi data kependudukan, pembagian wilayah 5 dusun, layanan publik, dan promosi UMKM warga.',
+                'body' => 'Pemerintah Desa Pagerkidul, Kecamatan Sudimoro, Kabupaten Pacitan resmi meluncurkan portal website desa sebagai sarana keterbukaan informasi publik dan peningkatan layanan bagi seluruh warga. Melalui portal ini, warga dapat memeriksa persyaratan pengurusan surat administrasi, menyampaikan pengaduan/aspirasi secara daring, memantau data statistik kependudukan, mengenal struktur perangkat desa dan 5 dusun, serta mempromosikan produk UMKM unggulan lokal.',
+                'cover_image' => 'assets/images/desa.jpg',
+                'published_at' => now(),
+                'is_published' => true,
+            ],
+            [
+                'slug' => 'jadwal-pelayanan-administrasi-kantor-desa-pagerkidul',
+                'title' => 'Jadwal Pelayanan Administrasi Kantor Desa Pagerkidul',
+                'category' => 'layanan',
+                'excerpt' => 'Pelayanan administrasi surat-menyurat warga (Domisili, SKU, SKTM, Pengantar KTP/KK) dibuka setiap Senin hingga Jumat pukul 08.00–15.00 WIB di Kantor Desa Pagerkidul.',
+                'body' => 'Warga Desa Pagerkidul dapat mengurus surat keterangan domisili, surat keterangan usaha (SKU), surat keterangan tidak mampu (SKTM), serta surat pengantar KTP/KK setiap hari Senin sampai Jumat pukul 08.00–15.00 WIB di Kantor Desa Pagerkidul dengan membawa KTP, KK, dan surat pengantar RT/RW setempat.',
+                'cover_image' => 'assets/images/slide-musdes.jpg',
+                'published_at' => now()->subDay(),
+                'is_published' => true,
+            ],
+        ];
+
+        foreach ($posts as $post) {
+            Post::updateOrCreate(['slug' => $post['slug']], $post);
         }
     }
 }

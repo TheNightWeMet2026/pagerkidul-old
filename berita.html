@@ -126,22 +126,54 @@
                 </p>
             </div>
 
-            <div data-filter-root>
-                <div class="filter-toolbar">
-                    <div class="filter-pills" role="group" aria-label="Filter kategori berita">
-                        <button type="button" class="filter-btn active" data-filter-btn="all">Semua</button>
-                        <button type="button" class="filter-btn" data-filter-btn="pengumuman">Pengumuman</button>
-                        <button type="button" class="filter-btn" data-filter-btn="layanan">Layanan</button>
-                        <button type="button" class="filter-btn" data-filter-btn="kegiatan">Kegiatan</button>
+            <div id="beritaApp">
+                <div class="news-search-panel">
+                    <form id="newsSearchForm" class="news-search-form" role="search">
+                        <i class="bi bi-search news-search-icon" aria-hidden="true"></i>
+                        <input
+                            type="search"
+                            id="newsSearchInput"
+                            class="news-search-input"
+                            placeholder="Telusuri berita, jadwal layanan, atau pengumuman desa..."
+                            aria-label="Telusuri berita atau pengumuman"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="newsSearchClear" class="news-search-clear d-none" aria-label="Hapus kata kunci">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                        <button type="submit" class="btn btn-success news-search-submit">
+                            <i class="bi bi-search me-1"></i>Telusuri
+                        </button>
+                    </form>
+
+                    <div class="news-search-controls">
+                        <div class="filter-pills" role="group" aria-label="Filter kategori berita">
+                            <button type="button" class="filter-btn active" data-news-cat="all">Semua</button>
+                            <button type="button" class="filter-btn" data-news-cat="pengumuman">Pengumuman</button>
+                            <button type="button" class="filter-btn" data-news-cat="layanan">Layanan</button>
+                            <button type="button" class="filter-btn" data-news-cat="kegiatan">Kegiatan</button>
+                        </div>
+
+                        <div class="news-sort-wrap">
+                            <label for="newsSortSelect" class="small text-secondary mb-0">Urutkan:</label>
+                            <select id="newsSortSelect" class="form-select form-select-sm news-sort-select" style="width: auto;">
+                                <option value="desc">Terbaru</option>
+                                <option value="asc">Terlama</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="filter-search">
-                        <i class="bi bi-search"></i>
-                        <input type="search" data-filter-search placeholder="Cari berita atau pengumuman..." aria-label="Cari berita">
+
+                    <div class="news-status-bar">
+                        <span id="newsResultSummary">Menampilkan 2 berita &amp; pengumuman</span>
+                        <span id="newsSyncBadge" class="db-sync-pill is-loading">
+                            <span class="db-sync-dot"></span>
+                            Menyinkronkan database...
+                        </span>
                     </div>
                 </div>
 
-                <div class="row g-4">
-                    <div class="col-md-6" data-filter-item data-category="pengumuman">
+                <div class="row g-4" id="newsGrid">
+                    <div class="col-md-6" data-news-fallback data-category="pengumuman">
                         <article class="news-card">
                             <img src="assets/images/desa.jpg" alt="Kantor Desa Pagerkidul" class="news-card-img">
                             <div class="news-card-body">
@@ -160,7 +192,7 @@
                         </article>
                     </div>
 
-                    <div class="col-md-6" data-filter-item data-category="layanan">
+                    <div class="col-md-6" data-news-fallback data-category="layanan">
                         <article class="news-card">
                             <img src="assets/images/slide-musdes.jpg" alt="Pelayanan dan Musyawarah Desa Pagerkidul" class="news-card-img">
                             <div class="news-card-body">
@@ -180,10 +212,13 @@
                     </div>
                 </div>
 
-                <div class="chart-card text-center mt-4 d-none" data-filter-empty>
-                    <i class="bi bi-search" style="font-size: 36px; color: var(--primary);"></i>
-                    <h5 class="mt-3 mb-1">Tidak ditemukan berita yang sesuai</h5>
-                    <p class="text-secondary small mb-0">Coba kata kunci lain atau pilih kategori Semua.</p>
+                <div class="chart-card text-center mt-4 d-none" id="newsEmptyState">
+                    <i class="bi bi-search" style="font-size: 38px; color: var(--primary);"></i>
+                    <h5 class="mt-3 mb-1">Tidak ditemukan berita atau pengumuman yang sesuai</h5>
+                    <p class="text-secondary small mb-3" id="newsEmptyMessage">Coba gunakan kata kunci lain atau pilih kategori Semua.</p>
+                    <button type="button" id="newsResetBtn" class="btn btn-outline-success btn-sm px-4">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Pencarian
+                    </button>
                 </div>
             </div>
 

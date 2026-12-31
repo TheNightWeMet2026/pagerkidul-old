@@ -23,6 +23,12 @@ class VillageProfileForm
                     ->rows(5)
                     ->columnSpanFull(),
 
+                Textarea::make('history')
+                    ->label('Sejarah Desa')
+                    ->helperText('Tuliskan asal-usul dan perjalanan sejarah Desa Pagerkidul.')
+                    ->rows(6)
+                    ->columnSpanFull(),
+
                 Textarea::make('vision')
                     ->label('Visi')
                     ->rows(4)
